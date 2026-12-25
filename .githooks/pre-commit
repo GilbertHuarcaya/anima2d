@@ -1,0 +1,14 @@
+#!/bin/sh
+# Autor y committer deben usar el correo personal fijado en este clon.
+expected=$(git config --local anima2d.email)
+if [ -z "$expected" ]; then
+  echo "Falta el correo permitido: git config --local anima2d.email TU_CORREO" >&2
+  exit 1
+fi
+for ident in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  case "$(git var $ident)" in
+    *"<$expected>"*) ;;
+    *) echo "Commit rechazado: $ident no usa $expected" >&2; exit 1 ;;
+  esac
+done
+npm run --silent lint && npm run --silent test

@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["**", "!dist", "!node_modules", "!public/mediapipe"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "javascript": { "formatter": { "quoteStyle": "single" } }
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Ningún commit lleva coautores ni firmas de herramientas de IA.
+if grep -qiE '^co-authored-by:|generated with .*claude|^claude-session:|noreply@anthropic\.com' "$1"; then
+  echo "Commit rechazado: el mensaje lleva coautor o firma de IA." >&2
+  exit 1
+fi
